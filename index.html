@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>P9_Trabajo
+
+    </title>
+    <meta name="p9" content="Trabajo de movimiento">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        :root {
+            --fondo: #f1ede4;
+            --a: #2f6fed;
+            --b: #e5484d;
+            --c: #30a46c;
+            --d: #f5b700;
+            --e: #8e4ec6;
+            --tamano: 70px;
+        }
+
+        :root[data-theme="dark"] {
+            --fondo: #1b1f24;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) {
+                --fondo: #1b1f24;
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--fondo);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 30px;
+            padding: 24px;
+            overflow-x: hidden;
+        }
+
+        .fila {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .centro {
+            justify-content: center;
+        }
+
+        .derecha {
+            justify-content: flex-end;
+        }
+
+        .cuadrado {
+            width: var(--tamano);
+            height: var(--tamano);
+            background: var(--a);
+        }
+
+        .circulo {
+            width: var(--tamano);
+            height: var(--tamano);
+            border-radius: 50%;
+            background: var(--b);
+        }
+
+        .grande {
+            width: 140px;
+            height: 140px;
+        }
+
+        .barra {
+            width: 160px;
+            height: 24px;
+            background: var(--d);
+        }
+
+        .triangulo {
+            width: 0;
+            height: 0;
+            border-left: 35px solid transparent;
+            border-right: 35px solid transparent;
+            border-bottom: 70px solid var(--c);
+        }
+
+        .viaja {
+            animation: ida 3s ease-in-out infinite alternate;
+        }
+
+        .viaja-lento {
+            animation: ida 5s ease-in-out infinite alternate-reverse;
+        }
+
+        .color {
+            animation: colores 6s linear infinite;
+        }
+
+        .gira {
+            animation: giro 8s linear infinite;
+        }
+
+        @keyframes ida {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(40vw);
+            }
+        }
+
+        @keyframes colores {
+            0% {
+                background: var(--b);
+            }
+
+            25% {
+                background: var(--d);
+            }
+
+            50% {
+                background: var(--c);
+            }
+
+            75% {
+                background: var(--a);
+            }
+
+            100% {
+                background: var(--b);
+            }
+        }
+
+        @keyframes giro {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .viaja {
+                animation-duration: 20s;
+            }
+
+            .viaja-lento {
+                animation-duration: 20s;
+            }
+
+            .color {
+                animation-duration: 20s;
+            }
+
+            .gira {
+                animation-duration: 20s;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="fila">
+        <div class="cuadrado viaja"></div>
+        <div class="barra"></div>
+        <div class="circulo"></div>
+    </div>
+
+    <div class="fila centro">
+        <div class="triangulo"></div>
+        <div class="circulo grande color"></div>
+        <div class="cuadrado gira" style="background: var(--e);"></div>
+    </div>
+
+    <div class="fila derecha">
+        <div class="circulo" style="background: var(--c);"></div>
+        <div class="barra viaja-lento" style="background: var(--b);"></div>
+        <div class="cuadrado" style="background: var(--d);"></div>
+    </div>
+
+</body>
+
+</html>
